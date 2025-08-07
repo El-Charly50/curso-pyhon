@@ -1,0 +1,16 @@
+[
+  {
+    "uuid": "X88MiNi13TV.8800.F1010",
+    "friendly_name": "X88MiNi13TV.8800.F1010",
+    "model_name": "Android TV",
+    "host": "192.168.2.9",
+    "port": 8009
+  },
+  {
+    "uuid": "X88MiNi13TV.8800.F10-d13c213126d08eb31ad0b61972e8de34._googlecast._tcp.local.",
+    "friendly_name": "X88MiNi13TV",
+    "model_name": "Android TV",
+    "host": "192.168.2.13",
+    "port": 8009
+  }
+]

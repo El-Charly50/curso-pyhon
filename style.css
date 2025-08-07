@@ -1,0 +1,88 @@
+QWidget {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #263238, stop:1 #37474f);
+    color: #eceff1;
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+}
+QLabel, QGroupBox {
+    color: #eceff1;
+    font-size: 15px;
+    background: transparent;
+}
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0288d1, stop:1 #0277bd);
+    color: #eceff1;
+    border: 1px solid #0288d1;
+    border-radius: 15px;
+    padding: 8px 18px;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #039be5, stop:1 #0288d1);
+}
+QPushButton[objectName="playback_prev_btn"], QPushButton[objectName="playback_rew_btn"],
+QPushButton[objectName="playback_play_btn"], QPushButton[objectName="playback_fwd_btn"],
+QPushButton[objectName="playback_next_btn"], QPushButton[objectName="playback_pip_btn"],
+QPushButton[objectName="playback_cast_btn"], QPushButton[objectName="playback_fullscreen_btn"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0288d1, stop:1 #0277bd);
+    border-radius: 20px;
+    padding: 0px;
+}
+QPushButton[objectName="playback_prev_btn"]:hover, QPushButton[objectName="playback_rew_btn"]:hover,
+QPushButton[objectName="playback_play_btn"]:hover, QPushButton[objectName="playback_fwd_btn"]:hover,
+QPushButton[objectName="playback_next_btn"]:hover, QPushButton[objectName="playback_pip_btn"]:hover,
+QPushButton[objectName="playback_cast_btn"]:hover, QPushButton[objectName="playback_fullscreen_btn"]:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #039be5, stop:1 #0288d1);
+}
+QLineEdit, QTextEdit, QListWidget, QComboBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #455a64, stop:1 #546e7a);
+    color: #eceff1;
+    border: 1px solid #0288d1;
+    border-radius: 8px;
+    padding: 6px;
+}
+QListWidget::item:selected {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0288d1, stop:1 #0277bd);
+    color: #eceff1;
+}
+QTabWidget::pane {
+    border: 1px solid #0288d1;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #263238, stop:1 #37474f);
+}
+QTabBar::tab {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #37474f, stop:1 #455a64);
+    border: 1px solid #0288d1;
+    border-radius: 8px;
+    padding: 5px;
+    margin: 2px;
+}
+QTabBar::tab:selected {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0288d1, stop:1 #0277bd);
+}
+QScrollArea {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #263238, stop:1 #37474f);
+}
+QCheckBox {
+    color: #eceff1;
+    font-size: 14px;
+    background: transparent;
+}
+QSlider {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #455a64, stop:1 #546e7a);
+}
+QSlider::handle {
+    background: #0288d1;
+    border-radius: 8px;
+}
+QMessageBox, QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #263238, stop:1 #37474f);
+    color: #eceff1;
+}
+QProgressBar {
+    border: 1px solid #0288d1;
+    border-radius: 5px;
+    text-align: center;
+    color: #eceff1;
+}
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0288d1, stop:1 #0277bd);
+}

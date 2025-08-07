@@ -1,0 +1,94 @@
+1. Mejoras en la Interfaz Gráfica
+
+    Soporte para temas claros/oscuros seleccionables:
+        Agregar un botón o menú para alternar entre temas claros y oscuros, modificando el archivo style.qss dinámicamente o usando diferentes hojas de estilo.
+    Mejorar la disposición de elementos:
+        Ajustar los tamaños de las pestañas, controles o paneles para optimizar el espacio (por ejemplo, hacer que el panel de video sea más grande o redimensionable).
+    Agregar atajos de teclado:
+        Implementar atajos como la barra espaciadora para play/pause, flechas para avanzar/retroceder, o teclas personalizadas para funciones frecuentes.
+    Mejorar la visualización del árbol de canales:
+        Agregar íconos o colores a los elementos del QTreeWidget para diferenciar grupos y canales, o permitir arrastrar y soltar para reordenar.
+    Añadir un indicador de estado:
+        Mostrar un ícono o texto que indique si un canal está reproduciendo, pausado o detenido, directamente en el árbol de canales.
+
+2. Optimización del Rendimiento
+
+    Reducir el tiempo de verificación de canales:
+        Ajustar el número de hilos (max_workers) en VerificarCanalesThread según el sistema, o reducir el tiempo de espera (timeout) para conexiones más rápidas.
+    Implementar almacenamiento en caché:
+        Guardar listas M3U descargadas en un archivo temporal para evitar descargas repetidas si la URL no ha cambiado.
+    Optimizar la carga de listas grandes:
+        Dividir la carga de listas M3U grandes en fragmentos para reducir el uso de memoria durante el parseo.
+    Mejorar la liberación de recursos:
+        Asegurar que las instancias de VLC y Chromecast se liberen correctamente en todos los casos de error para evitar fugas de memoria.
+
+3. Nuevas Funcionalidades
+
+    Soporte para EPG (Guía Electrónica de Programación):
+        Agregar un campo para cargar una URL de EPG (formato XML) y mostrar información del programa actual en la pestaña de reproducción (como se mostró en el ejemplo anterior).
+    Favoritos mejorados:
+        Permitir agregar/quitar canales de favoritos directamente desde la pestaña de reproducción con un botón o clic derecho en el QTreeWidget.
+    Soporte para múltiples listas M3U:
+        Permitir cargar varias listas M3U simultáneamente, combinarlas y mostrarlas en el árbol de canales con una sección para cada lista.
+    Grabación de streams:
+        Añadir un botón para grabar el stream actual a un archivo local usando las capacidades de VLC.
+    Soporte para autenticación en listas M3U:
+        Implementar soporte para listas que requieren usuario/contraseña, enviando credenciales en las solicitudes HTTP.
+    Reproducción en bucle o aleatoria:
+        Agregar opciones para reproducir canales en bucle o en orden aleatorio dentro de un grupo.
+    Soporte para listas de reproducción locales:
+        Permitir cargar listas M3U desde carpetas locales sin necesidad de una URL, además de las URLs remotas.
+    Vista previa de canales:
+        Mostrar una miniatura o vista previa del canal al seleccionarlo en el árbol, usando un reproductor VLC secundario en un widget pequeño.
+    Soporte para subtítulos externos:
+        Permitir cargar archivos de subtítulos (.srt) para canales que no incluyan subtítulos en el stream.
+
+4. Corrección de Errores
+
+    Mejorar la gestión de URLs no válidas:
+        Validar URLs de M3U y EPG antes de intentar descargarlas, mostrando mensajes de error más claros.
+    Solucionar problemas de compatibilidad con VLC:
+        Añadir detección automática de la ruta de VLC en diferentes sistemas operativos (Windows, Linux, macOS) para evitar errores de instalación.
+    Manejo de listas M3U mal formadas:
+        Mejorar el parseo en parsear_m3u_completo para manejar listas con formatos inconsistentes o errores sintácticos.
+    Corregir problemas con Chromecast:
+        Asegurar que la conexión a Chromecast sea estable y manejar reconexiones automáticas en caso de interrupciones.
+
+5. Seguridad
+
+    Validación de URLs:
+        Usar urllib.parse para verificar que las URLs de M3U y EPG sean válidas y no contengan contenido malicioso (por ejemplo, protocolos no permitidos como file://).
+    Proteger contra URLs sospechosas:
+        Implementar un filtro para detectar y bloquear URLs potencialmente peligrosas en las listas M3U (por ejemplo, direcciones IP locales o dominios sospechosos).
+    Autenticación segura:
+        Si se implementa soporte para autenticación, usar almacenamiento seguro de credenciales (por ejemplo, con keyring).
+
+6. Portabilidad
+
+    Rutas relativas para íconos:
+        Cambiar la ruta absoluta de los íconos (C:/PYS/Reproductor IPTV/icons/) a rutas relativas usando os.path.join(os.path.dirname(__file__), "icons").
+    Detección automática de VLC:
+        Implementar una función que busque VLC en rutas comunes de diferentes sistemas operativos (por ejemplo, /usr/bin/vlc en Linux o /Applications/VLC.app en macOS).
+    Soporte multiplataforma:
+        Ajustar el código para manejar diferencias entre Windows, Linux y macOS en la configuración de VLC y Chromecast.
+
+7. Otras Mejoras
+
+    Agregar un modo de solo reproducción:
+        Crear una opción para abrir directamente la pestaña de reproducción con una lista M3U predefinida, saltando las pestañas de filtrado.
+    Exportar configuración:
+        Permitir exportar/importar configuraciones (favoritos, URLs de M3U, etc.) a un archivo JSON para facilitar la migración entre dispositivos.
+    Soporte para múltiples idiomas:
+        Implementar traducciones para la interfaz usando QTranslator de PyQt6, con soporte para al menos inglés y español.
+    Estadísticas de uso:
+        Mostrar estadísticas como el número de canales activos, tiempo de reproducción, o canales más vistos.
+
+Instrucciones para elegir
+
+Por favor, selecciona las mejoras que deseas implementar indicando los números correspondientes (por ejemplo, "Quiero las mejoras 10, 11 y 26"). También puedes especificar cualquier detalle adicional, como:
+
+    Prioridad de las mejoras (qué quieres primero).
+    Detalles específicos (por ejemplo, para EPG, ¿qué formato de EPG usas?).
+    Limitaciones del sistema (por ejemplo, ¿usas solo Windows o necesitas soporte para Linux/macOS?).
+
+Con tu selección, puedo generar un artifact con el código modificado o proporcionarte fragmentos específicos para integrar las mejoras. ¡Espero tu respuesta para ponernos manos a la obra!
